@@ -4231,3 +4231,9 @@ h1 {
   margin-top: 5px;
   border-radius: 20px;
 }
+
+.img-1 {
+  border-radius: 6px;  
+  height: 90%;
+  width: 90%;
+}
