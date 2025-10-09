@@ -1,6 +1,7 @@
 
   import { initializeApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
-  import { getFirestore , collection , getDocs , addDoc , deleteDoc , doc} from "https://www.gstatic.com/firebasejs/12.3.0/firebase-firestore.js";
+  import { getFirestore , collection , getDocs , addDoc , deleteDoc , doc , serverTimestamp} from "https://www.gstatic.com/firebasejs/12.3.0/firebase-firestore.js";
+
 
   
   const firebaseConfig = {
@@ -17,6 +18,7 @@
   const db = getFirestore(app)
   const table = document.getElementById("table")
   const form = document.getElementById("addForm")
+  
 
   async function getEmployees(db) {
     const empCol = collection  (db,'employees')
@@ -27,14 +29,15 @@
   function showData(employee){
 
         // console.log(employee.data().name);
-        // console.log(employee.data().age);
+        // console.log(employee.data().age);        
         const row = table.insertRow(-1)
-        const nameCol = row.insertCell(0)        
-        const phoneCol = row.insertCell(1)
-        const emailCol = row.insertCell(2)
-        const bnameCol = row.insertCell(3)
-        const messageCol = row.insertCell(4)
-        const delCol = row.insertCell(5)
+        const dt = row.insertCell(0)
+        const nameCol = row.insertCell(1)        
+        const phoneCol = row.insertCell(2)
+        const emailCol = row.insertCell(3)
+        const bnameCol = row.insertCell(4)
+        const messageCol = row.insertCell(5)
+        const delCol = row.insertCell(6)                   
         nameCol.innerHTML = employee.data().name        
         phoneCol.innerHTML = employee.data().phone
         emailCol.innerHTML = employee.data().email
@@ -50,6 +53,30 @@
           let id = e.target.getAttribute('data-id');
           deleteDoc(doc(db,'employees',id))
         })
+                
+        // let noteDate = Timestamp.fromDate(new Date()).toDate(); 
+        // let date =  new Date();     
+        // console.log(new Date())
+        // const Date = moment.unix(timestamp).add(nanoseconds / 1000000, 'milliseconds');
+        // const Fordate = Date.format('YYYY-MM-DD HH:mm:ss.SSS');
+
+        // const q = query(myDate,orderBy('createtAt'))   
+        
+        const myUnixTimestamp = employee.data().createtAt; 
+        const myDate = new Date(myUnixTimestamp * 1000);  /// 36.30560051           
+        console.log(myDate);
+        
+        dt.innerHTML = myDate
+
+
+
+        
+
+        // dt.innerHTML = employee.data().createtAt
+        // const q = query(employeeRef,where("createtAt","==","CA"), orderBy('createtAt','desc'));
+          
+
+                
   }
 
   const data = await getEmployees(db)
@@ -64,7 +91,8 @@
         phone:form.phone.value,
         email:form.email.value,
         bname:form.bname.value,
-        message:form.message.value
+        message:form.message.value,
+        createtAt: serverTimestamp()
       })
       form.name.value=""      
       form.phone.value=""
